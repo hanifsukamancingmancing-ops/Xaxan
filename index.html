@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SYSTEM ENCRYPTED ⚠️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET & GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            user-select: none;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #00ff00;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ===== PARTICLE BACKGROUND ===== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ===== HEADER GLITCH EFFECT ===== */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #ff0000;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .glitch {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 #ff0000, -0.03em -0.04em 0 #00ffff;
+            animation: glitch 3s infinite;
+            color: #00ff00;
+            margin-bottom: 15px;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-2 2s infinite;
+            color: #ff0000;
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-3 1.5s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(3px, 1px); }
+            80% { transform: translate(2px, -1px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes glitch-2 {
+            0% { transform: translate(0); }
+            50% { transform: translate(-2px, 0); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes glitch-3 {
+            0% { transform: translate(0); }
+            50% { transform: translate(0, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        .subtitle {
+            color: #ffff00;
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+        }
+        
+        /* ===== ENCRYPTION BOX ===== */
+        .encryption-box {
+            background: rgba(0, 20, 0, 0.8);
+            border: 3px solid #00ff00;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.3);
+        }
+        
+        .encryption-box h2 {
+            color: #ff5555;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .encryption-box .icon {
+            font-size: 3rem;
+            color: #ff0000;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .file-list {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #ff0000;
+        }
+        
+        .file-list ul {
+            list-style: none;
+            color: #ff8888;
+            line-height: 1.8;
+        }
+        
+        .file-list li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #444;
+        }
+        
+        .file-list li:before {
+            content: "🔒 ";
+            color: #ff0000;
+        }
+        
+        .encrypted-badge {
+            color: #ff0000;
+            font-size: 0.8rem;
+            float: right;
+        }
+        
+        /* ===== COUNTDOWN TIMER ===== */
+        .countdown {
+            background: rgba(20, 0, 0, 0.8);
+            padding: 20px;
+            margin-top: 25px;
+            border: 2px solid #ff0000;
+            border-radius: 8px;
+        }
+        
+        .timer {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff0000;
+            text-align: center;
+            font-family: 'Digital', monospace;
+            text-shadow: 0 0 10px #ff0000;
+            letter-spacing: 3px;
+            margin: 10px 0;
+        }
+        
+        /* ===== PAYMENT BOX ===== */
+        .payment-box {
+            background: rgba(20, 20, 0, 0.8);
+            border: 3px solid #ffff00;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255, 255, 0, 0.3);
+        }
+        
+        .payment-box h2 {
+            color: #ffff00;
+            margin-bottom: 20px;
+        }
+        
+        .payment-box ol {
+            margin-left: 25px;
+            margin-bottom: 25px;
+            color: #ffffaa;
+        }
+        
+        .payment-box li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        
+        .bitcoin {
+            color: #ff9900;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .btc-address {
+            background: #000;
+            color: #ff9900;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            word-break: break-all;
+            display: inline-block;
+            margin: 5px 0;
+            border: 1px solid #ff9900;
+        }
+        
+        /* ===== KEY ENTRY ===== */
+        .key-entry {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        #decryptionKey {
+            width: 300px;
+            padding: 15px;
+            font-size: 2rem;
+            text-align: center;
+            background: #000;
+            color: #00ff00;
+            border: 3px solid #00ff00;
+            border-radius: 5px;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            font-family: 'Digital', monospace;
+        }
+        
+        .key-entry button {
+            background: linear-gradient(to right, #ff0000, #990000);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .key-entry button:hover {
+            background: linear-gradient(to right, #00ff00, #009900);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00ff00;
+        }
+        
+        .key-entry button i {
+            margin-right: 10px;
+        }
+        
+        .warning {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            padding: 15px;
+            color: #ffaaaa;
+            text-align: center;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            text-align: center;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .hacker-name {
+            color: #aaa;
+        }
+        
+        .xaxan {
+            color: #00ff00;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ff00;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .timestamp {
+            color: #888;
+            font-size: 1rem;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .system-info {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        /* ===== SHAKE ANIMATION ===== */
+        .shake {
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+        
+        /* ===== SUCCESS PAGE STYLES ===== */
+        .success-container {
+            display: none;
+            background: linear-gradient(135deg, #0a3d0a, #000);
+            color: #fff;
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .success-content {
+            background: rgba(0, 30, 0, 0.9);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.5);
+            border: 3px solid #00ff00;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .success-content:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            animation: shine 3s infinite linear;
+            z-index: 0;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .success-inner {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .success-icon {
+            font-size: 6rem;
+            color: #00ff00;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .success-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+        }
+        
+        .success-subtitle {
+            color: #ffff00;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        
+        .success-message {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #00ff00;
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .success-message p {
+            margin-bottom: 15px;
+        }
+        
+        .decryption-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(0, 50, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 180px;
+            margin: 10px;
+        }
+        
+        .stat h3 {
+            color: #ffff00;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            color: #00ff00;
+            font-weight: bold;
+        }
+        
+        .note {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            font-style: italic;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #00aa00, #007700);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid #00ff00;
+        }
+        
+        .back-button:hover {
+            background: linear-gradient(to right, #00ff00, #00aa00);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00ff00;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2rem;
+            }
+            
+            #decryptionKey {
+                width: 90%;
+                font-size: 1.5rem;
+            }
+            
+            .timer {
+                font-size: 2rem;
+            }
+            
+            .success-title {
+                font-size: 2rem;
+            }
+            
+            .success-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .success-icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- RANSOMWARE MAIN PAGE -->
+    <div id="mainPage">
+        <!-- Particle Background -->
+        <div id="particles-js"></div>
+        
+        <!-- Main Container -->
+        <div class="container">
+            <!-- Header dengan efek glitch -->
+            <div class="header">
+                <h1 class="glitch" data-text="SYSTEM ENCRYPTED">SYSTEM ENCRYPTED</h1>
+                <div class="subtitle">YOUR FILES HAVE BEEN LOCKED WITH MILITARY-GRADE ENCRYPTION</div>
+            </div>
+            
+            <!-- Encryption Details -->
+            <div class="encryption-box">
+                <div class="icon"><i class="fas fa-lock"></i></div>
+                <h2><i class="fas fa-skull-crossbones"></i> AES-256 + RSA-4096 ENCRYPTION ACTIVE</h2>
+                <p>All your personal files, documents, photos, databases, and backups have been encrypted.</p>
+                
+                <div class="file-list">
+                    <h3><i class="fas fa-file-contract"></i> AFFECTED FILES (SAMPLE):</h3>
+                    <ul id="affectedFiles">
+                        <!-- File list akan di-generate oleh JavaScript -->
+                    </ul>
+                </div>
+                
+                <div class="countdown">
+                    <h3><i class="fas fa-bomb"></i> DESTRUCTION TIMER:</h3>
+                    <div class="timer" id="timer">24:00:00</div>
+                    <p>After this time, all encryption keys will be destroyed and recovery becomes impossible.</p>
+                </div>
+            </div>
+            
+            <!-- Payment & Key Entry -->
+            <div class="payment-box">
+                <h2><i class="fas fa-coins"></i> DECRYPTION INSTRUCTIONS</h2>
+                <ol>
+                    <li>Send <span class="bitcoin">0.5 BTC</span> to: <code class="btc-address">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code></li>
+                    <li>After 3 confirmations, you will receive the decryption key</li>
+                    <li>Enter the 6-digit key below to unlock your files</li>
+                </ol>
+                
+                <div class="key-entry">
+                    <input type="text" id="decryptionKey" placeholder="ENTER 6-DIGIT KEY" maxlength="6">
+                    <button onclick="checkKey()"><i class="fas fa-key"></i> DECRYPT FILES</button>
+                </div>
+                
+                <div class="warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    WARNING: DO NOT ATTEMPT TO REMOVE THIS SOFTWARE OR RESTART YOUR COMPUTER
+                </div>
+            </div>
+            
+            <!-- Footer Signature -->
+            <div class="footer">
+                <div class="signature">
+                    <span class="hacker-name">Hack by <span class="xaxan">Xaxan66</span></span>
+                    <span class="timestamp" id="timestamp"></span>
+                </div>
+                <div class="system-info">
+                    <i class="fas fa-desktop"></i> System: Windows 10/11 | <i class="fas fa-microchip"></i> CPU: 100% | <i class="fas fa-memory"></i> RAM: 95%
+                </div>
+            </div>
+        </div>
+        
+        <!-- Audio untuk efek (otomatis mute) -->
+        <audio id="bgAudio" loop>
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-ominous-drone-227.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <!-- SUCCESS PAGE (Hidden Initially) -->
+    <div id="successPage" class="success-container" style="display: none;">
+        <div class="success-content">
+            <div class="success-inner">
+                <div class="success-icon">
+                    <i class="fas fa-unlock-alt"></i>
+                </div>
+                
+                <h1 class="success-title">🎉 DECRYPTION SUCCESSFUL!</h1>
+                <h2 class="success-subtitle">YOUR FILES HAVE BEEN RESTORED</h2>
+                
+                <div class="success-message">
+                    <p><strong>✅ All files have been successfully decrypted.</strong></p>
+                    <p>The ransomware has been completely removed from your system.</p>
+                    <p>File integrity check completed: <span style="color:#00ff00;">100% files restored</span></p>
+                    <p>Encryption keys have been securely erased from our servers.</p>
+                    <p>Your system is now clean and safe to use.</p>
+                </div>
+                
+                <div class="decryption-stats">
+                    <div class="stat">
+                        <h3>Files Restored</h3>
+                        <p class="stat-value">1,247</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Decryption Time</h3>
+                        <p class="stat-value">2.4s</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Data Integrity</h3>
+                        <p class="stat-value">100%</p>
+                    </div>
+                </div>
+                
+                <div class="hacker-signature">
+                    <div class="hacker-name">
+                        Operation executed by: <span class="xaxan66" style="color:#00ff00; font-size: 2rem;">Xaxan66</span>
+                    </div>
+                    <div class="note">
+                        This is a simulation. No actual files were harmed in this demonstration.
+                    </div>
+                </div>
+                
+                <a href="javascript:location.reload()" class="back-button">
+                    <i class="fas fa-redo"></i> TRY AGAIN
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticles();
+            setTimestamp();
+            generateFakeFiles();
+            startCountdown(24 * 60 * 60); // 24 jam
+            simulateSystemUsage();
+        });
+        
+        // ===== PARTICLE BACKGROUND =====
+        function initParticles() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: "#00ff00" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#00ff00",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: { enable: true, mode: "repulse" },
+                            onclick: { enable: true, mode: "push" }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // ===== SET TIMESTAMP =====
+        function setTimestamp() {
+            const now = new Date();
+            document.getElementById('timestamp').textContent = 
+                `Encrypted on: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+        }
+        
+        // ===== GENERATE FAKE FILES =====
+        function generateFakeFiles() {
+            const fileTypes = ['.docx', '.xlsx', '.pdf', '.jpg', '.mp4', '.zip', '.rar', '.sql', '.db'];
+            const locations = ['Desktop/', 'Documents/', 'Pictures/', 'Videos/', 'Downloads/', 'Projects/'];
+            const prefixes = ['important_', 'secret_', 'confidential_', 'backup_', 'personal_', 'work_'];
+            
+            const fileList = document.getElementById('affectedFiles');
+            let filesHTML = '';
+            
+            for (let i = 0; i < 15; i++) {
+                const location = locations[Math.floor(Math.random() * locations.length)];
+                const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                const fileType = fileTypes[Math.floor(Math.random() * fileTypes.length)];
+                const num = Math.floor(Math.random() * 1000);
+                const fileName = `${prefix}${num}${fileType}`;
+                
+                filesHTML += `
+                    <li>
+                        ${location}${fileName} 
+                        <span class="encrypted-badge">[ENCRYPTED]</span>
+                    </li>`;
+            }
+            
+            fileList.innerHTML = filesHTML;
+        }
+        
+        // ===== COUNTDOWN TIMER =====
+        function startCountdown(totalSeconds) {
+            const timerElement = document.getElementById('timer');
+            
+            function update() {
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                
+                timerElement.textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Change color when time is running out
+                if (totalSeconds < 3600) { // Kurang dari 1 jam
+                    timerElement.style.color = '#ff5555';
+                    timerElement.style.textShadow = '0 0 15px #ff0000';
+                }
+                
+                if (totalSeconds <= 0) {
+                    timerElement.textContent = "00:00:00";
+                    timerElement.style.color = '#ff0000';
+                    document.getElementById('decryptionKey').disabled = true;
+                    document.querySelector('.key-entry button').disabled = true;
+                    
+                    // Show destruction message
+                    const warning = document.querySelector('.warning');
+                    warning.innerHTML = '<i class="fas fa-fire"></i> ALL ENCRYPTION KEYS DESTROYED! FILES ARE PERMANENTLY LOST!';
+                    warning.style.background = 'rgba(255, 0, 0, 0.5)';
+                    warning.style.borderColor = '#ff0000';
+                    
+                    return;
+                }
+                
+                totalSeconds--;
+                setTimeout(update, 1000);
+            }
+            
+            update();
+        }
+        
+        // ===== CHECK DECRYPTION KEY =====
+        function checkKey() {
+            const keyInput = document.getElementById('decryptionKey');
+            const enteredKey = keyInput.value.trim();
+            
+            if (enteredKey === '123456') {
+                // CORRECT KEY - Show success page
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById('successPage').style.display = 'flex';
+                
+                // Play success sound
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3');
+                audio.volume = 0.5;
+                audio.play().catch(e => console.log(e));
+                
+                // Add confetti effect
+                createConfetti();
+            } else {
+                // WRONG KEY
+                keyInput.style.borderColor = '#ff0000';
+                keyInput.style.boxShadow = '0 0 15px #ff0000';
+                keyInput.value = '';
+                keyInput.placeholder = 'WRONG KEY! TRY AGAIN!';
+                
+                // Shake animation
+                keyInput.classList.add('shake');
+                setTimeout(() => keyInput.classList.remove('shake'), 500);
+                
+                // Play error sound
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3');
+                audio.volume = 0.3;
+                audio.play().catch(e => console.log(e));
+            }
+        }
+        
+        // ===== SIMULATE SYSTEM USAGE =====
+        function simulateSystemUsage() {
+            setInterval(() => {
+                const cpuElement = document.querySelector('.system-info');
+                if (cpuElement) {
+                    const cpuUsage = 95 + Math.floor(Math.random() * 5);
+                    const ramUsage = 90 + Math.floor(Math.random() * 10);
+                    cpuElement.innerHTML = 
+                        `<i class="fas fa-desktop"></i> System: Windows 10/11 | ` +
+                        `<i class="fas fa-microchip"></i> CPU: ${cpuUsage}% | ` +
+                        `<i class="fas fa-memory"></i> RAM: ${ramUsage}%`;
+                }
+            }, 3000);
+        }
+        
+        // ===== CONFETTI EFFECT FOR SUCCESS =====
+        function createConfetti() {
+            const colors = ['#00ff00', '#ffff00', '#ff0000', '#00ffff', '#ff00ff'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '9999';
+                confetti.style.opacity = '0.8';
+                
+                document.body.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 3000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // ===== AUTO-FOCUS ON KEY INPUT =====
+        setTimeout(() => {
+            const keyInput = document.getElementById('decryptionKey');
+            if (keyInput) keyInput.focus();
+        }, 1000);
+    </script>
+</body>
+</html>
